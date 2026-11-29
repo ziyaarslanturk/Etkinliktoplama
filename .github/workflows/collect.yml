@@ -1,12 +1,12 @@
-name: Etkinlik topla
+name: Etkinlik topla (UKKF)
 
 on:
   schedule:
-    - cron: "17 3 * * *"      # her gun 03:17 UTC
-  workflow_dispatch: {}        # Actions sekmesinden elle de calistirilabilir
+    - cron: "17 3 * * *"       # Her gün 03:17 UTC (TR 06:17)
+  workflow_dispatch: {}        # Actions sekmesinden elle çalıştırma
 
 permissions:
-  contents: write              # docs/ degisikligini depoya yazabilmek icin
+  contents: write              # docs/ değişikliğini depoya yazmak için
 
 concurrency:
   group: etkinlik-topla
@@ -18,18 +18,24 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+
+      - name: Kütüphaneleri kur
+        run: pip install -r requirements.txt
+
       - name: Testler
         run: python -m unittest discover -s tests -v
-      - name: Etkinlikleri topla, gecmisleri sil
+
+      - name: UKKF etkinliklerini kazı
         env:
-          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+          TARGET_URL: "https://www.ukkf.org/etkinlikler/"
         run: python -m collector.main
-      - name: Degisiklik varsa depoya yaz
+
+      - name: Değişiklik varsa depoya yaz
         if: always()
         run: |
           git config user.name  "etkinlik-bot"
@@ -38,7 +44,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Degisiklik yok."
           else
-            git commit -m "Etkinlikler guncellendi ($(date -u +%F))"
+            git commit -m "UKKF etkinlikleri guncellendi ($(date -u +%F))"
             git pull --rebase origin "${GITHUB_REF_NAME}" || true
             git push
           fi
