@@ -6,7 +6,7 @@ on:
   workflow_dispatch: {}        # Actions sekmesinden elle çalıştırma
 
 permissions:
-  contents: write              # docs/ değişikliğini depoya yazmak için
+  contents: write
 
 concurrency:
   group: etkinlik-topla
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -27,24 +27,24 @@ jobs:
       - name: Kütüphaneleri kur
         run: pip install -r requirements.txt
 
-      - name: Testler
+      - name: Testleri çalıştır
         run: python -m unittest discover -s tests -v
 
-      - name: UKKF etkinliklerini kazı
+      - name: UKKF etkinliklerini topla
         env:
           TARGET_URL: "https://www.ukkf.org/etkinlikler/"
         run: python -m collector.main
 
       - name: Değişiklik varsa depoya yaz
-        if: always()
+        if: success()
         run: |
           git config user.name  "etkinlik-bot"
           git config user.email "etkinlik-bot@users.noreply.github.com"
           git add -A docs
           if git diff --cached --quiet; then
-            echo "Degisiklik yok."
+            echo "Değişiklik yok."
           else
-            git commit -m "UKKF etkinlikleri guncellendi ($(date -u +%F))"
+            git commit -m "UKKF etkinlikleri güncellendi ($(date -u +%F))"
             git pull --rebase origin "${GITHUB_REF_NAME}" || true
             git push
           fi
