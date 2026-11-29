@@ -1,0 +1,16 @@
+# Elle etkinlik ekleme. Dosya BOS birakilabilir. Her giris:
+#   title (zorunlu), start_date (zorunlu, YYYY-MM-DD), end_date, start_time (HH:MM), city, country (2 harf), venue,
+#   summary, organizer, fee, url, ticket_url, poster (https gorsel),
+#   interest (camping | caravan | outdoor_sports | music_nature; yazmazsan basliktan bulunur), enabled (false = gizle)
+# Gecmis tarihli girisler bot tarafindan otomatik silinir (bu dosya haric; onu elle temizleyebilirsin).
+#
+# Ornek (yorumdan cikarip kendi bilgilerinle doldur):
+# - title: "Ornek Karavan Fuari"
+#   start_date: "2027-05-14"
+#   end_date: "2027-05-17"
+#   city: "Istanbul"
+#   country: "TR"
+#   venue: "Ornek Fuar Merkezi"
+#   url: "https://ornek.com"
+#   interest: caravan
+[]

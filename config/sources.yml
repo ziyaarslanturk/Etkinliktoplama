@@ -1,0 +1,54 @@
+# Etkinlik toplama botu ayarlari.  Degisiklik sonrasi commit etmeniz yeterli; bot her gun kendisi calisir.
+
+settings:
+  docs_dir: docs            # GitHub Pages yayin klasoru (uygulama buradaki events.json'u okur)
+  max_future_days: 540      # bugunden en fazla ~18 ay sonrasi
+  stale_days: 21            # kaynaginda artik gorunmeyen (iptal / kaldirilmis) etkinlik 21 gun sonra silinir
+  grace_days: 0             # tarihi gecen etkinlik hemen silinir (1 yaparsan 1 gun daha tutulur)
+  max_total: 4000           # events.json'daki en fazla etkinlik (en yakin tarihliler)
+  max_per_country: 1500     # events/<ULKE>.json basina
+
+manual_file: data/manual_events.yml
+
+# --- 1) Ticketmaster (konser / festival / acik hava). Gerekli: GitHub Secret TICKETMASTER_API_KEY ---
+ticketmaster:
+  enabled: true
+  max_pages: 3              # her ulke+kelime icin en fazla 3 sayfa x 100 kayit
+  countries: [TR, DE, GB, US, FR, ES, IT, NL, AT, CH, BE, SE, NO, DK, FI, PL, CZ, IE, CA, AU, NZ, MX]
+  keywords: [festival, "open air", camping, outdoor, caravan, karavan, kamp, trekking, fishing]
+
+# --- 2) JSON-LD (schema.org/Event) iceren sayfalar: fuar siteleri, dernekler, bilet siteleri ---
+# Her giris: name (benzersiz), urls (liste), country (2 harf, sayfada yoksa), city (istege bagli),
+#            default_interest (camping|caravan|outdoor_sports|music_nature; basliktan anlasilmazsa bu verilir),
+#            use_text (true: baslikta bulunamazsa aciklamaya da bakilir)
+jsonld_pages: []
+#  - name: ornek-karavan-fuari
+#    urls: ["https://ornek-fuar.com/etkinlikler"]
+#    country: TR
+#    default_interest: caravan
+#    enabled: true
+
+# --- 2b) WordPress haber / etkinlik listeleri (liste sayfasi + her yazinin icindeki "Tarih:" satiri) ---
+# Listedeki tarih YAYIN tarihidir; bot etkinlik tarihini yazinin icinden cikarir ("3-11 Ekim 2026", "18 - 19 - 20 Eylul" ...).
+# Alanlar: name, url (liste sayfasi), country, organizer, default_interest (basliktan anlasilmazsa),
+#          max_posts (en yeni N yazi, 40), max_age_days (yayin tarihi penceresi, 240),
+#          exclude_title_words (basliginda gecenleri atla), country_hints ({anahtar kelime: ulke kodu})
+wp_listings:
+  - name: ukkf
+    url: "https://www.ukkf.org/etkinlikler/"
+    country: TR
+    timezone: Europe/Istanbul
+    organizer: "Ulusal Kamp ve Karavan Federasyonu (UKKF)"
+    default_interest: camping
+    max_posts: 40
+    max_age_days: 240
+    exclude_title_words: ["genel kurul", "toplanti ilani", "kareler", "sona erdi"]
+    country_hints: {almanya: DE}      # ornek: F.I.C.C. Rallisi Almanya'da
+
+# --- 3) iCal (.ics) takvim akislari: dernek / kulup / fuar takvimleri (tekrarlayanlar acilir) ---
+ics_feeds: []
+#  - name: ornek-dagcilik-dernegi
+#    url: "https://ornek.org/takvim.ics"
+#    country: TR
+#    default_interest: outdoor_sports
+#    use_text: true
