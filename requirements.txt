@@ -1,8 +1,0 @@
-requests>=2.31
-PyYAML>=6.0
-icalendar>=5.0
-recurring-ical-events>=2.1
-beautifulsoup4>=4.12
-python-dateutil>=2.8
-requests>=2.31.0
-beautifulsoup4>=4.12.0

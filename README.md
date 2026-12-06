@@ -1,96 +1,60 @@
-# Etkinlik Toplama Botu
+# Trailopro veri botu
 
-Dünyada ve Türkiye'de **kamp, karavan, doğa sporları (trekking, balıkçılık, tırmanış, kano…)** ve **konser / festival** etkinliklerini
-her gün toplar, **tarihi geçenleri siler** ve Trailo uygulamasının **Akış > Rind** menüsünün okuduğu biçimde GitHub Pages'te yayınlar.
+`data/XX.json` ülke dosyalarındaki kamp noktalarını OpenStreetMap verisiyle düzeltir.
 
-Uygulama şu adresleri okur (kodda `RindRepo`):
+## Kurulum
+1. Bu klasörün içeriğini (`bot/`, `.github/`, `tests/`, `README.md`) depoya `main` dalına ekleyin.
+2. GitHub → Settings → Actions → General → **Workflow permissions: Read and write**.
+3. Depo **public** olmalı (private depoda aylık ücretsiz Actions dakikası 6 saatte biter).
+4. İlk deneme: Actions → *fix-data* → Run workflow → `branch=data-fix`, `only=TR`.
+   `data-fix` dalında `data/TR.json` ve `bot-state/STATUS.md` değişir; uygulamanız etkilenmez.
+5. Sonuç iyiyse: Run workflow → `branch=main`, `only` boş. Bot bundan sonra kendini yeniden başlatır.
 
-| Dosya | Adres |
+Bot çalışırken `data/*.json` dosyalarını elle düzenlemeyin (birleştirme çakışması olur).
+
+## Ne yapar
+- Boş / `1 tent` / `Camp 2` gibi isimleri siler. 100 m içinde adlı kamp/karavan tesisi varsa onun adı,
+  yoksa en yakın en küçük yerleşim (mahalle/köy) adı + "Kamp Alanı" (5 dilde). Aynı yerleşimde
+  birden çok varsa yakın tepe/plaj/burun adı, o da yetmezse yön, son çare sıra numarası eklenir.
+- `nearby` listesini kampın gerçek koordinatından yeniden hesaplar: WC, içme suyu, ibadethane,
+  market, akaryakıt, eczane, hastane, klinik, polis/jandarma, en yakın yerleşim, kasaba/şehir, plaj, tepe,
+  görülecek yerler (viewpoint, attraction, müze, ören/kale/anıt; sadece adı OSM'de olanlar).
+  Her öğede gerçek `lat/lng` vardır; koordinatsız (0,0) öğe yazılmaz.
+- Cami/mescit ve akaryakıt istasyonları WC olarak listelenir. OSM'de `toilets=yes` yazıyorsa
+  `conf` alanı yoktur, yazmıyorsa `"conf":"assumed"` eklenir (uygulama isterse ayırt edebilir).
+  `toilets=no` olanlar listelenmez.
+- Mesafe kuş uçuşudur (`km`), yol mesafesi değildir.
+- `notes` içindeki YAKIN ÇEVRE satırı 5 dilde yeniden yazılır; üst üste birikmiş eski bloklar temizlenir;
+  `details.nearbyFacilities` yeniden üretilir.
+- Uygulamanın okumadığı alanlar silinir: `details` (içindeki `nearbyFacilities` uygulamada lat=0,lng=0,km=0 SAHTE yakın yer üretiyordu),
+  `zengin`, `notes_5lang`, `notes.note_i18n`, `nearbyJson`; `description_i18n.tr` varsa `notes.description` kopyası da silinir.
+  `facility_dist` alanı (en yakın WC / içme suyu, metre) eklenir; uygulama bunu metin ayrıştırmasına tercih eder.
+  Dosya sıkıştırılmış (minified) yazılır; 95 MB'ı aşarsa sadece `.gz` yazılır (uygulama `.gz`'yi `.json`'a tercih eder).
+
+## Ayarlar (bot/config.py veya ortam değişkeni)
+| Ayar | Anlamı |
 |---|---|
-| Tüm ülkeler | `https://ziyaarslanturk.github.io/Etkinliktoplama/events.json` |
-| Tek ülke | `https://ziyaarslanturk.github.io/Etkinliktoplama/events/TR.json` |
+| `NOTES_MODE` | `i18n_only` (varsayılan: `notes.description_i18n` kalır, `notes_5lang` silinir) / `notes_5lang_only` / `both`. |
+| `REFRESH_DAYS` | Biten ülke kaç gün sonra yeniden taransın (60) |
+| `RUN_BUDGET_MIN` | Bir turun süresi (340 dk; GitHub sınırı 360) |
 
-Rind kategorileri: `camping`, `caravan`, `outdoor_sports`, `music_nature` (bot yalnızca bunları üretir).
+## Dayanıklılık (v2)
+- **Ara commit:** İşlem sürerken `CKPT_MIN` (45 dk) aralıkla veri + durum commit edilir; iş iptal olsa/çökse ilerleme kaybolmaz.
+- **İptal sinyali:** GitHub'da "Cancel workflow" denirse bot veriyi kaydedip commit eder.
+- **Overpass kesintisi:** Tüm sunucular erişilemezse bot karoyu hatalı saymaz, bekleyip (5/10/15/20 dk) yeniden dener; düzelmezse turu erken bitirir, cron 6 saat sonra devam eder.
+- **Takılma yok:** Sorgu zaman aşımı 90 sn; aşılırsa bölge 4'e bölünür. 6 Overpass sunucusu kullanılır.
+- Hata mesajı artık kesilmeden, hangi sunucunun hangi hatayı verdiğiyle yazılır.
 
-## Kurulum (bir kez, ~5 dakika)
+## Hız
+- 3 paralel Overpass isteği (3 farklı sunucu); biri yanıt vermezse/yavaşsa otomatik bırakılır, diğerine geçilir.
+- İstekler, kayıtlar işlenirken arka planda sürer; bekleme yok.
+- Bir tur 335 dk sürer, bitince kendini hemen yeniden başlatır; iş kalmadıysa durur, 6 saatte bir uyanır.
+- Bir bölge 3 kez hata verirse ertelenir, ülke bitirilir, o kayıtlar 3 gün sonra yeniden denenir.
 
-1. Bu zipteki **tüm dosyaları** `ziyaarslanturk/Etkinliktoplama` deposunun köküne kopyalayıp `main` dalına commit/push edin.
-2. **Settings → Pages**: *Source* = `Deploy from a branch`, *Branch* = `main`, klasör = `/docs`.
-3. **Settings → Actions → General → Workflow permissions**: `Read and write permissions` seçin (bot `docs/` klasörüne yazar).
-4. **Ticketmaster anahtarı** (ücretsiz): <https://developer.ticketmaster.com> adresinden "API Key" alın →
-   **Settings → Secrets and variables → Actions → New repository secret**, ad: `TICKETMASTER_API_KEY`.
-5. **Actions → "Etkinlik topla" → Run workflow** ile ilk çalıştırmayı yapın. Sonrasında her gün 03:17 UTC'de kendisi çalışır.
-
-> Anahtar olmadan da bot çalışır ama yalnızca elle ve kendi eklediğiniz kaynaklardan (aşağıda) etkinlik toplar.
-
-## Etkinlik kaynakları (`config/sources.yml`)
-
-| Kaynak | Ne sağlar | Not |
-|---|---|---|
-| **Ticketmaster** | Konser / festival / açık hava, 22 ülke (TR dahil) | Anahtar gerekir. Ülke ve anahtar kelimeleri ayardan değiştirin. |
-| **JSON-LD sayfaları** | Fuar siteleri, dernekler, bilet siteleri (schema.org `Event`) | `jsonld_pages` listesine sayfa adresi ekleyin. `robots.txt`'e uyulur. |
-| **WordPress listeleri** (`wp_listings`) | Haber/etkinlik sayfası olan dernek siteleri. **UKKF (`ukkf.org/etkinlikler`) hazır ekli** | Listedeki tarih yayın tarihidir; bot her yazıyı açıp içindeki `Tarih:` satırından etkinlik tarihini çıkarır. |
-| **iCal (.ics)** | Dernek / kulüp / fuar takvimleri (tekrarlayanlar açılır) | `ics_feeds` listesine takvim adresi ekleyin. |
-| **Elle liste** | Kaynağı olmayan fuar ve buluşmalar | `data/manual_events.yml` |
-
-**Önemli:** Türkiye'deki karavan/kamp/balıkçılık fuarları ve doğa topluluklarının çoğu için hazır bir API yoktur. Bu alanda
-verinin asıl kalitesi, `jsonld_pages` / `ics_feeds` / `manual_events.yml` içine **sizin ekleyeceğiniz güvenilir kaynaklara** bağlıdır.
-Varsayılan olarak bu listeler boştur (uydurma adres koymadım).
-
-## UKKF (ukkf.org) kazıyıcısı
-
-`ukkf.org/etkinlikler/` bir WordPress haber listesidir; etkinlik tarihi listede değil yazının içindedir. Bot:
-
-1. Listedeki yazı adreslerini (`/YYYY/AA/GG/yazi/`) bulur (CSS sınıfına bağlı değildir, tema değişse de çalışır), son 240 günün en yeni 40 yazısını açar.
-2. Başlık, `Tarih:` / `Konum:` / `Konaklama:` / `Katılım Ücreti:` satırları ve afiş görselini okur; sitenin üst menü ve alt bilgisini (adres, telefon) hariç tutar.
-3. Etkinlik tarihini Türkçe metinden çıkarır: `3-11 Ekim 2026`, `18 – 19 – 20 Eylül`, `25 Haziran-5 Temmuz 2026`, `(22-26 TEMMUZ)`. Yıl yazılmamışsa yazının yayın tarihine göre belirler; yayın tarihini etkinlik tarihi sanmaz.
-4. Tarihi bulunamayan, geçmiş, "genel kurul / toplantı ilanı / kareler" gibi duyuru ve haber yazılarını almaz. Başlığı BÜYÜK HARFLİ ise okunur hale getirir.
-5. `robots.txt`'e uyar, istekler arasında bekler (günde ~41 istek).
-
-Aynı yapıdaki başka bir dernek sitesi için `wp_listings` altına yeni bir blok eklemeniz yeter.
-
-## Nasıl çalışır
-
-1. Kaynaklar okunur → başlığa göre kategori verilir (`collector/classify.py`; Türkçe/İngilizce/Almanca anahtar kelimeler).
-   Hiçbir kategoriye uymayan etkinlik (ör. genel bir tarım fuarı) **alınmaz**. Varsayılan olarak yalnızca başlık taranır; bir kaynak için
-   `use_text: true` yazarsanız açıklama da taranır.
-2. Aynı etkinlik (başlık + gün + ülke) birden çok kaynakta varsa tek kayıt tutulur (öncelik: elle > JSON-LD > iCal > Ticketmaster).
-3. Önceki `docs/events.json` ile birleştirilir:
-   * **Bitiş günü bugünden önce olan etkinlik silinir** (`grace_days` ile bir gün tolerans verilebilir).
-   * Kaynağı bu çalışmada başarıyla okunmuş ama listede artık görünmeyen (iptal/kaldırılmış) etkinlik `stale_days` (21) gün sonra silinir.
-   * Bir kaynak geçici olarak hata verirse onun eski kayıtları **korunur** (liste boşalmaz).
-4. `docs/events.json` ve `docs/events/<ÜLKE>.json` yazılır; etkinliği kalmayan ülkenin dosyası silinir (uygulama 404'ü "etkinlik yok" sayar).
-5. Değişiklik varsa bot `docs/` klasörünü depoya commit eder → GitHub Pages yayınlar.
-
-Saatler kaynakta yazıldığı gibi **yerel (duvar) saati** olarak saklanır; uygulama da böyle gösterir. UTC ("Z") damgalı saatlerde yerel karşılığı
-bilinemediği için saat gösterilmez, yalnızca tarih gösterilir.
-
-## Elle etkinlik ekleme
-
-`data/manual_events.yml` dosyasına ekleyin (örnek dosyanın başında yorum olarak var):
-
-```yaml
-- title: "Örnek Karavan Fuarı"
-  start_date: "2027-05-14"
-  end_date: "2027-05-17"
-  city: "İstanbul"
-  country: "TR"
-  url: "https://ornek.com"
-  interest: caravan
+## Testler (ağ gerekmez)
 ```
-
-## Yerelde deneme
-
-```bash
-pip install -r requirements.txt
-python -m unittest discover -s tests -v          # testler
-TICKETMASTER_API_KEY=xxxx python -m collector.main --dry-run   # yazmadan dene
-python -m collector.main                           # docs/ klasörünü günceller
+python tests/test_offline.py /yol/TR.json 2104
+python tests/test_robust.py  /yol/TR.json
+python tests/test_overpass_compact.py
 ```
-
-## Sorun giderme
-
-* **Actions kırmızı oldu**: tüm denenen kaynaklar hata verdi demektir (anahtar yanlış / ağ). Log'da `HATA:` satırlarına bakın.
-  Bu durumda bile `docs/` temizlenmiş olarak yazılır, eski etkinlikler korunur.
-* **Uygulamada Rind boş**: Pages açık mı (`.../events.json` tarayıcıda açılıyor mu), ilk çalıştırma yapıldı mı, kaynak ekli mi kontrol edin.
-* **Push reddedildi**: Workflow permissions "Read and write" olmalı (Kurulum 3).
+Gerçek Overpass ile ilk doğrulama için Actions'ta `branch=data-fix`, `only=TR` çalıştırın.
