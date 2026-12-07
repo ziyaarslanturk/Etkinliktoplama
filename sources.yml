@@ -1,0 +1,120 @@
+# ============================================================================
+#  Rind etkinlik kaynakları.  Bot buradaki sitelerden API KULLANMADAN, herkese açık
+#  sayfalardaki schema.org/Event işaretlemesini (JSON-LD, microdata), ICS takvimlerini ve
+#  site haritalarını okuyarak etkinlik toplar. robots.txt'e uyar, siteye en çok 1,5 sn'de bir istek atar.
+#
+#  Bir kaynak eklemek için:  - name / type / domain(url) / country / tz  yeterli.
+#  Önce deneyin:  python -m rindbot.check https://site.com/bir-etkinlik-sayfasi
+#                 python -m rindbot.check --source kaynak-adi
+#
+#  type:
+#    sitemap : domain verilir; bot robots.txt/sitemap.xml'den etkinlik sayfalarını kendisi bulur (en kolay)
+#    list    : urls (liste sayfaları, {page} sayfalama), link_regex (etkinlik sayfası bağlantıları)
+#    pages   : urls (tek tek etkinlik/festival sayfaları)
+#    ical    : urls (.ics takvim adresleri)
+#    rss     : urls (RSS/Atom; içindeki bağlantılar etkinlik sayfası olarak okunur)
+#  Ortak alanlar: country (ISO-2; etkinlikte ülke yoksa bu kullanılır), tz, dayfirst (gün-ay-yıl),
+#  include/exclude (URL regex), max_pages (tur başına), delay (sn), interest (kategori ipucu), enabled.
+#
+#  DİKKAT: Buradaki adresler benim bilgime dayanan ADAYLARDIR; hepsi gerçek siteyle denenmedi.
+#  İlk çalışmadan sonra bot-state/STATUS.md hangi kaynağın etkinlik ürettiğini gösterir.
+# ============================================================================
+defaults:
+  max_pages: 300
+  type: sitemap
+
+sources:
+# ------------------------------------------------------------------ TÜRKİYE (bilet / etkinlik siteleri)
+  - {name: biletinial,   domain: "https://biletinial.com",       country: TR, tz: Europe/Istanbul}
+  - {name: bubilet,      domain: "https://www.bubilet.com.tr",   country: TR, tz: Europe/Istanbul}
+  - {name: mobilet,      domain: "https://mobilet.com",          country: TR, tz: Europe/Istanbul}
+  - {name: biletino,     domain: "https://www.biletino.com",     country: TR, tz: Europe/Istanbul}
+  - {name: etkinlikio,   domain: "https://etkinlik.io",          country: TR, tz: Europe/Istanbul}
+  - {name: biletix,      domain: "https://www.biletix.com",      country: TR, tz: Europe/Istanbul}
+  - {name: passo,        domain: "https://www.passo.com.tr",     country: TR, tz: Europe/Istanbul}
+  - {name: kultur-istanbul, domain: "https://kultur.istanbul",   country: TR, tz: Europe/Istanbul}
+  - {name: iksv,         domain: "https://www.iksv.org",         country: TR, tz: Europe/Istanbul}
+  - {name: goturkiye,    domain: "https://www.goturkiye.com",    country: TR, tz: Europe/Istanbul, max_pages: 150}
+# Türkiye açık hava / festival (tek sayfa)
+  - name: tr-festivaller
+    type: pages
+    country: TR
+    tz: Europe/Istanbul
+    urls: ["https://cappadox.com", "https://www.zeytinlirock.com"]
+
+# ------------------------------------------------------------------ KAMP / KARAVAN / AÇIK HAVA KURUMLARI
+  - {name: camping-caravanning-club-uk, domain: "https://www.campingandcaravanningclub.co.uk", country: GB, tz: Europe/London, interest: camping, sub_type: camp_event, include: "event|rally|meet"}
+  - {name: caravan-club-uk,   domain: "https://www.caravanclub.co.uk",  country: GB, tz: Europe/London, interest: caravan, sub_type: caravan_event, include: "event|rally|meet"}
+  - {name: caravan-salon,     domain: "https://www.caravan-salon.de",   country: DE, tz: Europe/Berlin, interest: caravan, sub_type: caravan_event, max_pages: 60}
+  - {name: cmt-stuttgart,     domain: "https://www.messe-stuttgart.de", country: DE, tz: Europe/Berlin, max_pages: 120}
+  - {name: national-trust-uk, domain: "https://www.nationaltrust.org.uk", country: GB, tz: Europe/London, include: "whats-on|events", max_pages: 400}
+  - {name: alpenverein,       domain: "https://www.alpenverein.de",    country: DE, tz: Europe/Berlin, interest: outdoor_sports, sub_type: trekking, max_pages: 120}
+  - {name: banff-centre,      domain: "https://www.banffcentre.ca",    country: CA, tz: America/Edmonton, max_pages: 80}
+  - {name: utmb,              domain: "https://utmb.world",            interest: outdoor_sports, sub_type: running, max_pages: 150}
+
+# ------------------------------------------------------------------ ULUSAL TURİZM KURUMLARI (resmî etkinlik takvimleri)
+  - {name: visitscotland,  domain: "https://www.visitscotland.com",   country: GB, tz: Europe/London}
+  - {name: visitwales,     domain: "https://www.visitwales.com",      country: GB, tz: Europe/London}
+  - {name: discoverireland, domain: "https://www.discoverireland.ie", country: IE, tz: Europe/Dublin}
+  - {name: germany-travel, domain: "https://www.germany.travel",      country: DE, tz: Europe/Berlin}
+  - {name: austria-info,   domain: "https://www.austria.info",        country: AT, tz: Europe/Vienna}
+  - {name: myswitzerland,  domain: "https://www.myswitzerland.com",   country: CH, tz: Europe/Zurich}
+  - {name: visitnorway,    domain: "https://www.visitnorway.com",     country: NO, tz: Europe/Oslo}
+  - {name: visitsweden,    domain: "https://visitsweden.com",         country: SE, tz: Europe/Stockholm}
+  - {name: visitfinland,   domain: "https://www.visitfinland.com",    country: FI, tz: Europe/Helsinki}
+  - {name: visitdenmark,   domain: "https://www.visitdenmark.com",    country: DK, tz: Europe/Copenhagen}
+  - {name: visitportugal,  domain: "https://www.visitportugal.com",   country: PT, tz: Europe/Lisbon}
+  - {name: spain-info,     domain: "https://www.spain.info",          country: ES, tz: Europe/Madrid}
+  - {name: italia-it,      domain: "https://www.italia.it",           country: IT, tz: Europe/Rome}
+  - {name: france-fr,      domain: "https://www.france.fr",           country: FR, tz: Europe/Paris}
+  - {name: visitgreece,    domain: "https://www.visitgreece.gr",      country: GR, tz: Europe/Athens}
+  - {name: croatia-hr,     domain: "https://croatia.hr",              country: HR, tz: Europe/Zagreb}
+  - {name: poland-travel,  domain: "https://www.poland.travel",       country: PL, tz: Europe/Warsaw}
+  - {name: visitestonia,   domain: "https://www.visitestonia.com",    country: EE, tz: Europe/Tallinn}
+  - {name: slovenia-info,  domain: "https://www.slovenia.info",       country: SI, tz: Europe/Ljubljana}
+  - {name: visitcyprus,    domain: "https://www.visitcyprus.com",     country: CY, tz: Asia/Nicosia}
+  - {name: visitmalta,     domain: "https://www.visitmalta.com",      country: MT, tz: Europe/Malta}
+  - {name: georgia-travel, domain: "https://georgia.travel",          country: GE, tz: Asia/Tbilisi}
+  - {name: visitdubai,     domain: "https://www.visitdubai.com",      country: AE, tz: Asia/Dubai}
+  - {name: visitabudhabi,  domain: "https://visitabudhabi.ae",        country: AE, tz: Asia/Dubai}
+  - {name: visitjordan,    domain: "https://www.visitjordan.com",     country: JO, tz: Asia/Amman}
+  - {name: newzealand,     domain: "https://www.newzealand.com",      country: NZ, tz: Pacific/Auckland}
+  - {name: australia,      domain: "https://www.australia.com",       country: AU}
+  - {name: japan-travel,   domain: "https://www.japan.travel",        country: JP, tz: Asia/Tokyo}
+
+# ------------------------------------------------------------------ BÜYÜK FESTİVALLER (resmî siteler, tek sayfa)
+  - name: buyuk-festivaller
+    type: pages
+    urls:
+      - "https://www.glastonburyfestivals.co.uk"
+      - "https://www.downloadfestival.co.uk"
+      - "https://www.readingfestival.com"
+      - "https://www.tomorrowland.com"
+      - "https://www.rockwerchter.be"
+      - "https://szigetfestival.com"
+      - "https://www.roskilde-festival.com"
+      - "https://www.primaverasound.com"
+      - "https://exitfestival.com"
+      - "https://www.wacken.com"
+      - "https://www.rock-am-ring.com"
+      - "https://www.hurricane.de"
+      - "https://www.novarock.at"
+      - "https://www.lowlands.nl"
+      - "https://hellfest.fr"
+      - "https://www.bonnaroo.com"
+      - "https://www.coachella.com"
+      - "https://www.lollapalooza.com"
+      - "https://burningman.org"
+      - "https://www.fujirockfestival.com"
+
+# ------------------------------------------------------------------ BÜYÜK BİLET PLATFORMLARI — VARSAYILAN KAPALI
+#  Bu platformların kullanım koşulları otomatik veri toplamayı kısıtlıyor ve resmî API sunuyorlar (anahtar gerektirir).
+#  Açmadan önce kendi kullanım koşullarını ve robots.txt'lerini kontrol edin; bot robots.txt'e zaten uyar.
+  - {name: eventbrite,   domain: "https://www.eventbrite.com",   enabled: false}
+  - {name: meetup,       domain: "https://www.meetup.com",       enabled: false}
+  - {name: songkick,     domain: "https://www.songkick.com",     enabled: false}
+  - {name: bandsintown,  domain: "https://www.bandsintown.com",  enabled: false}
+  - {name: ticketmaster, domain: "https://www.ticketmaster.com", enabled: false}
+  - {name: eventim,      domain: "https://www.eventim.de",       enabled: false, country: DE}
+  - {name: allevents,    domain: "https://allevents.in",         enabled: false}
+  - {name: tentimes,     domain: "https://10times.com",          enabled: false}
