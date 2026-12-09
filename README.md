@@ -13,7 +13,9 @@ kategori ve ülke süzmesi zaten uygulamada yapılıyor.
 ## Kurulum (Etkinliktoplama deposu)
 1. Bu klasörün içeriğini depo köküne koyun (`rindbot/`, `sources.yml`, `requirements.txt`, `.github/`, `tests/`, `.gitignore`).
 2. Settings → Actions → General → **Workflow permissions: Read and write**.
-3. Settings → Pages: yayın kaynağı **depo kökü** ise bir şey yapmayın. `/docs` ise Settings → Variables'a `RIND_OUT_DIR = docs` ekleyin.
+3. **Settings → Pages → Source: "Deploy from a branch" → Branch: `main` / `(root)` → Save.** Pages kapalıysa uygulama `github.io` adresinden veri okuyamaz
+   (iş akışı "repository does not have a GitHub Pages site" uyarısı verir). Ücretsiz planda Pages yalnızca **public** depoda çalışır.
+   Kaynak olarak `/docs` seçerseniz Settings → Variables'a `RIND_OUT_DIR = docs` ekleyin.
 4. Actions → *rind-events* → Run workflow. İlk denemede `only=biletinial,visitscotland` ve `dry=1` yazın (commit atmaz).
    Bitince log'da her kaynağın kaç sayfa/etkinlik ürettiği görünür.
 5. Sorun yoksa `only` boş, `dry=0` ile çalıştırın. Bundan sonra 6 saatte bir kendiliğinden çalışır.
@@ -39,6 +41,15 @@ Depoda daha önce başka bir sistemin yazdığı etkinlikler varsa ilk turda iç
   Görsel indirilmez, adres saklanır; adresin canlı olduğu veya hotlink'e izin verdiği kontrol edilmez.
 - **İptal/ertelenen** (`eventStatus`) etkinlikler alınmaz. **Tarihi geçen** etkinlikler hiç yayınlanmaz (uygulama da göstermez).
 - **Ülke:** etkinliğin adresinden; yoksa kaynağın `country` değeri; o da yoksa alan adı uzantısından. Ülkesi bulunamayan etkinlik yazılmaz.
+
+## Kamp / karavan / dağcılık / doğa sporları odağı
+- `sources.yml`'nin başındaki bölüm bu konuya ayrılmıştır (~45 kaynak): UKKF, dağcılık federasyonları ve kulüpleri (AT, CH, IT, FR, ES, NO, SE, SI, HR, PL, CZ, GB, US, CA, NZ),
+  kamp/karavan kulüpleri ve fuarları, dağ filmi festivalleri, patika koşuları, TOBB Fuar Takvimi.
+- **Düz yazıdan okuma (`text_dates: true`):** bu sitelerin çoğunda etkinlik işaretlemesi yoktur. Bot `Tarih:` satırından, başlıktan ya da gövdeden
+  tarihi çıkarır (`18-19-20 Eylül`, `3-11 Ekim 2027`, `October 3-5`, `3.-5. Oktober`, `dal 24 al 27 settembre`, `03.02.2027`), `Yer:` satırından mekânı, `og:image`'dan afişi alır.
+  Tarih yalnızca gövdedeyse ve başlıkta kamp/doğa kelimesi yoksa etkinlik **alınmaz** (üyelik aidatı duyurusu gibi yazılar elenir).
+- **`type: table`:** HTML tablosundan etkinlik (TOBB Fuar Takvimi). **Ana sayfa yedeği:** site haritası yoksa ana sayfadaki bağlantılar izlenir.
+- Aynı etkinliğin dil kopyaları (aynı afiş+tarih ya da aynı gün/saat/mekân) tek kayıtta birleşir.
 
 ## Ne sıklıkla çalışır / depo büyümesi
 - 6 saatte bir (UTC 00:23, 06:23, 12:23, 18:23); GitHub bazen birkaç dakika-saat geciktirir. Tur, tüm kaynaklar bitince kapanır (genelde dakikalar-onlarca dakika; üst sınır 5 saat).
@@ -73,7 +84,10 @@ Depoda daha önce başka bir sistemin yazdığı etkinlikler varsa ilk turda iç
 - İçerik değişmediyse dosyalar yeniden yazılmaz (gereksiz commit yok). GitHub iptali/çökme durumunda veri kaydedilir.
 
 ## Yeni kaynak eklemek
+Kaynaklar **`sources.yml`** dosyasındadır. En basit yazım yalnızca ana sayfa adresidir (`- ornek-site.com`); ayrıntı istiyorsanız tam tanım yazın.
+Site haritası olmayan sitelerde bot ana sayfadaki etkinlik bağlantılarını izler. Hiçbir şey bulunamazsa (ör. etkinlikler sadece JavaScript ile çiziliyorsa) boş döner.
 ```
+python -m rindbot.check --domain ornek-site.com --country TR   # yalnızca adresle deneme (ilk 25 sayfa)
 python -m rindbot.check https://site.com/bir-etkinlik-sayfasi --country TR   # sayfadan ne çıkıyor?
 python -m rindbot.check --source kaynak-adi                                    # sources.yml'deki kaynağı dene
 ```

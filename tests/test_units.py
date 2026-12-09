@@ -3,6 +3,7 @@ import json, os, sys
 from datetime import date, timedelta
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from rindbot import config
+from rindbot.dates import extract_dates
 from rindbot.classify import classify
 from rindbot.extract import events_from_html, ics_events, rss_links, sitemap_entries
 from rindbot.normalize import parse_dt, poster_url, price_text, to_cc, to_event
@@ -92,4 +93,22 @@ ev1 = dict(ev0, updated=(T + timedelta(days=3)).isoformat()); update_db(db2, [ev
 check(db2[ev0["id"]]["updated"] == first, "içerik değişmediyse 'updated' değişmez (dosya yeniden yazılmaz)")
 ev2 = json.loads(json.dumps(ev0)); ev2["details"]["summary"] = "yeni açıklama"; ev2["updated"] = (T + timedelta(days=4)).isoformat(); update_db(db2, [ev2], T + timedelta(days=4))
 check(db2[ev0["id"]]["updated"] == ev2["updated"], "içerik değişince 'updated' güncellenir")
+
+# --- dil kopyaları
+def tr(title, url, poster="https://p/x.jpg", cc="EE", st="", venue="Tallinn", d1=5):
+    e = mk(title, d(d1), cc=cc, poster=poster); e["links"] = {"official_url": url}; e["schedule"]["start_time"] = st; e["location"]["venue_name"] = venue; return e
+three = dedupe([tr("Jõulujazz – ein Musikfestival", "https://v.ee/de/festival-x"), tr("Jõulujazz music festival", "https://v.ee/en/festival-x"), tr("Perinteinen Joulujazz", "https://v.ee/fi/festival-x")])
+check(len(three) == 1 and three[0]["title"] == "Jõulujazz music festival", "aynı afiş+tarih: 3 dildeki kayıt tek kayıt, İngilizce başlık seçilir")
+tk = dedupe([tr("Piano Recital Featuring Dance", "https://b.com/etkinlik/1/TURKIYE/en/x", poster=None, cc="TR", st="20:00", venue="CRR", d1=7), tr("Dans Kültürüyle Piyano Resitali", "https://b.com/etkinlik/1/TURKIYE/tr/x", poster=None, cc="TR", st="20:00", venue="CRR", d1=7)])
+check(len(tk) == 1 and tk[0]["title"].startswith("Dans"), "aynı gün/saat/mekân: iki dil tek kayıt, TR için Türkçe başlık seçilir")
+two = dedupe([tr("Konser A", "https://b.com/a", poster=None, cc="TR", st="20:00", venue="CRR", d1=7), tr("Konser B", "https://b.com/b", poster=None, cc="TR", st="20:00", venue="Başka Salon", d1=7), tr("Konser C", "https://b.com/c", poster=None, cc="TR", st="22:00", venue="CRR", d1=7)])
+check(len(two) == 3, "farklı mekân ya da farklı saat = farklı etkinlik (yanlış birleştirme yok)")
+check(len(dedupe([tr("A", "https://s/x", poster="https://p/1.jpg", d1=5), tr("B", "https://s/y", poster="https://p/1.jpg", d1=9)])) == 2, "aynı afiş ama farklı tarih = farklı etkinlik")
+
+# --- düz yazıdan tarih
+T0 = date(2026, 12, 7)
+for t, exp in [("Tarih: 3-11 Ekim 2027", ("2027-10-03", "2027-10-11")), ("18 - 19 - 20 Eylül 2027", ("2027-09-18", "2027-09-20")), ("3 Şubat - 7 Şubat 2027", ("2027-02-03", "2027-02-07")),
+               ("October 3-5, 2027", ("2027-10-03", "2027-10-05")), ("vom 3.-5. Oktober 2027", ("2027-10-03", "2027-10-05")), ("03.02.2027 - 07.02.2027", ("2027-02-03", "2027-02-07")),
+               ("5 mayıs", ("2027-05-05", "2027-05-05")), ("29 Aralık - 2 Ocak", ("2026-12-29", "2027-01-02")), ("del 3 al 5 de septiembre de 2027", ("2027-09-03", "2027-09-05")), ("3 Ekim 2025", None), ("Ekim 2027 sayısı", None), ("12 Mart 2027, 2025 yılı", ("2027-03-12", "2027-03-12"))]:
+    check(extract_dates(t, T0) == exp, f"extract_dates({t!r}) = {exp}")
 print(f"\nTÜM KONTROLLER GEÇTİ ({ok})")

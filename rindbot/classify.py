@@ -26,7 +26,7 @@ CARAVAN = _rx(["karavan", "caravan", "wohnmobil", "wohnwagen", "campervan", "mot
                "караван", "автодом", "كرفان", "كارافان"])
 CAMPING = _rx(["kamp|", "kampi|", "kampa|", "kamplar|", "kamplari|", "kampcilik", "kampci", "kamp alani", "kamp atesi",
                "kamp festival", "camp|", "camps|", "camping", "campsite", "campground", "glamping", "tent|", "tents|", "bivouac",
-               "bivak", "campfire", "campingplatz", "zelten", "zeltplatz", "cadir", "кемпинг", "палаточ", "палатк", "туристический лагер",
+               "bivak", "campfire", "campingplatz", "f.i.c.c", "ficc|", "kamp rallisi", "kamp ve karavan", "hamak|", "hammock", "wild camping", "vahsi kamp", "zelten", "zeltplatz", "cadir", "кемпинг", "палаточ", "палатк", "туристический лагер",
                "تخييم", "مخيم", "acampada", "acampamento", "campeggio", "accampamento", "kampeer", "kamperen", "tältning"])
 NEG_CAMP = _rx(["boot camp", "bootcamp", "summer camp", "yaz kampi", "yaz okulu", "kids camp", "training camp", "football camp",
                 "camp nou", "kamp nou", "camp david", "basketball camp", "day camp", "concentration camp", "konsantrasyon kamp",
@@ -35,8 +35,8 @@ NEG_CAMP = _rx(["boot camp", "bootcamp", "summer camp", "yaz kampi", "yaz okulu"
 OUTDOOR = {
     "trekking": _rx(["trekking", "trek|", "hiking", "hike|", "hikes|", "yuruyus", "doga yuruyusu", "patika", "nature walk", "wandern",
                      "wanderung", "wandertag", "randonnee", "senderismo", "escursion", "походы", "поход|", "треккинг", "пеший",
-                     "رحلات", "رحلة جبلية", "yurume", "sky running", "skyrunning"]),
-    "climbing": _rx(["climbing", "tirmanis", "dagcilik", "alpinizm", "alpinism", "mountaineering", "bouldering", "via ferrata",
+                     "رحلات", "رحلة جبلية", "yurume", "dag yuruyus", "yuruyus grubu", "yuruyus etkinlik", "sky running", "skyrunning", "wanderung", "randonnee", "escursion", "hikers|", "ramblers", "walking festival"]),
+    "climbing": _rx(["climbing", "tirmanis", "dagcilik", "alpinizm", "alpinism", "mountaineering", "bouldering", "via ferrata", "zirve tirmanis", "dag tirmanis", "kaya tirmanis", "ekspedisyon", "expedition", "buz tirmanis", "ice climbing", "alpine club", "alpenverein", "club alpino",
                      "bergsteigen", "klettern", "alpinisme", "escalada", "arrampicata", "скалолаз", "альпинизм", "تسلق"]),
     "water_sports": _rx(["rafting", "kano|", "canoe", "kayak|", "kayaking", "dalis", "diving", "scuba", "surf|", "surfing", "kitesurf",
                          "windsurf", "sup|", "stand up paddle", "paddleboard", "wakeboard", "su sporlari", "рафтинг", "каяк", "серфинг",
@@ -49,6 +49,7 @@ OUTDOOR = {
                     "patika kosu", "trailrun", "berglauf", "traillauf", "трейл", "скайраннинг", "orienteering", "oryantiring"]),
     "fishing": _rx(["fishing", "balik tutma", "balik avi", "olta", "angeln", "pesca", "рыбалк", "صيد السمك"]),
     "air_sports": _rx(["paragliding", "yamac parasutu", "paraglider", "skydiving", "paramotor", "gleitschirm", "параплан", "ركوب المظلات"]),
+    "offroad": _rx(["offroad", "off-road", "off road", "4x4", "jeep safari", "arazi arac", "arazi turu", "geländewagen", "abenteuer & allrad", "abenteuer und allrad"]),
     "outdoor": _rx(["outdoor|", "outdoors|", "doga sporlari", "doga etkinlik", "adventure race", "macera yarisi", "survival", "bushcraft",
                     "safari|", "atli tur", "horse trek", "wildlife", "turizm festival", "doga festival", "nature festival", "naturfest",
                     "dag festival", "mountain festival", "mountain film", "outdoor festival"]),

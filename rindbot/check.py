@@ -1,4 +1,4 @@
-"""Kaynak denemek için: python -m rindbot.check <URL>   |   python -m rindbot.check --source <ad>
+"""Kaynak denemek için: python -m rindbot.check <URL>   |   --source <ad>   |   --domain <site-adresi> [--country TR]
 URL verilirse sayfadan çıkan ham etkinlikleri ve uygulamaya yazılacak hâlini gösterir (robots.txt'e uyar)."""
 import json
 import sys
@@ -25,6 +25,16 @@ def main(argv):
             print(f"- {e['schedule']['start_date']} {e['schedule']['start_time']:5} [{e['classification']['interest']}/{e['classification']['sub_type']}] "
                   f"{e['title']} — {e['location']['city']} {e['location']['country_code']} poster={'var' if e['poster_url'] else 'yok'}")
         print(f"toplam {len(evs)} etkinlik")
+        return 0
+    if argv and argv[0] == "--domain":
+        cc = argv[argv.index("--country") + 1] if "--country" in argv else ""
+        src = {"name": "check", "type": "sitemap", "domain": argv[1] if argv[1].startswith("http") else "https://" + argv[1], "country": cc, "max_pages": 25}
+        f.deadline = time.time() + 600
+        evs, st = crawl_source(Ctx(f, {"urls": {}, "cursor": 0}, f.deadline), src)
+        print(json.dumps(st, ensure_ascii=False, indent=1))
+        for e in evs[:15]:
+            print(f"- {e['schedule']['start_date']} [{e['classification']['interest']}] {e['title']} — {e['location']['city']} {e['location']['country_code']}")
+        print(f"toplam {len(evs)} etkinlik (ilk 25 sayfa denendi)")
         return 0
     if not argv:
         print(__doc__); return 1

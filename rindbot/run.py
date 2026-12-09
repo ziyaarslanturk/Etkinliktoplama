@@ -2,10 +2,13 @@
 import concurrent.futures as cf
 import datetime as dt
 import os
+import re
 import signal
 import subprocess
 import time
 import traceback
+
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -27,13 +30,31 @@ def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
+def _url(u):
+    u = str(u).strip()
+    return u if u.startswith(("http://", "https://")) else "https://" + u
+
+
+def _name_of(u):
+    host = urlsplit(_url(u)).netloc.lower()
+    return re.sub(r"[^a-z0-9]+", "-", host[4:] if host.startswith("www.") else host).strip("-")
+
+
 def load_sources(path=None, only=None):
+    """sources.yml: her satır ya tam tanım ya da yalnızca site adresi (- biletinial.com)."""
     cfg = yaml.safe_load(open(path or SOURCES_FILE, encoding="utf-8")) or {}
     defaults = cfg.get("defaults", {})
     out = []
     for s in cfg.get("sources", []):
+        if isinstance(s, str):
+            s = {"name": _name_of(s), "domain": s}
         s = {**defaults, **s}
-        if not s.get("name") or not (s.get("domain") or s.get("url") or s.get("urls")):
+        for k in ("domain", "url", "url_template"):
+            if s.get(k):
+                s[k] = _url(s[k])
+        if s.get("urls"):
+            s["urls"] = [_url(u) for u in s["urls"]]
+        if not s.get("name") or not (s.get("domain") or s.get("url") or s.get("urls") or s.get("url_template")):
             continue
         if only:
             if s["name"].lower() not in only:

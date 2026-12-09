@@ -297,7 +297,7 @@ def to_event(raw, src, page_url, today=None):
     desc = clean_text(raw.get("description"), 1500)
     interest_sub = classify(title, desc, kws, _types(raw), str(raw.get("genre") or ""))
     hint = src.get("interest")
-    if interest_sub is None and hint:
+    if interest_sub is None and hint and not raw.get("_weak"):
         interest_sub = (hint, src.get("sub_type", "event"))
     if interest_sub is None:
         if not config.INCLUDE_OTHER:

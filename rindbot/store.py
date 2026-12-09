@@ -5,6 +5,7 @@ import json
 import os
 import re
 from collections import defaultdict
+from urllib.parse import urlsplit
 from datetime import datetime, timedelta, timezone
 
 from . import config
@@ -36,8 +37,16 @@ def _filled(e):
     return n
 
 
+def _lang_pref(e):
+    """Aynı etkinliğin farklı dil sayfaları arasında: TR için Türkçe, diğer ülkeler için İngilizce başlık tercih edilir."""
+    m = re.search(r"/(?:([a-z]{2})(?:[-_][a-z]{2})?)(?:/|$)", urlsplit(e.get("links", {}).get("official_url") or "").path.lower())
+    lang = m.group(1) if m else ""
+    want = "tr" if e.get("location", {}).get("country_code") == "TR" else "en"
+    return 2 if lang == want else 1 if lang == "en" else 0
+
+
 def _rank(e):
-    return (_filled(e), len(e.get("title", "")), e.get("source", {}).get("name", ""), e.get("id", ""))
+    return (_lang_pref(e), _filled(e), len(e.get("title", "")), e.get("source", {}).get("name", ""), e.get("id", ""))
 
 
 def merge_pair(a, b):
@@ -92,7 +101,27 @@ def dedupe(events):
             else:
                 merged.append(e)
         out.extend(merged)
-    return out
+    return _merge_translations(out)
+
+
+def _merge_translations(evs):
+    """Aynı etkinliğin dil kopyaları: aynı ülke + aynı tarih aralığı + AYNI AFİŞ, ya da aynı gün/saat/mekân/şehir."""
+    res, idx = [], {}
+    for e in evs:
+        sd, loc = e["schedule"], e["location"]
+        keys = []
+        if e.get("poster_url"):
+            keys.append(("p", loc["country_code"], sd["start_date"], sd.get("end_date"), e["poster_url"]))
+        if sd.get("start_time") and loc.get("venue_name"):
+            keys.append(("v", loc["country_code"], sd["start_date"], sd["start_time"], fold(loc["venue_name"]), fold(loc.get("city") or "")))
+        hit = next((idx[k] for k in keys if k in idx), None)
+        if hit is None:
+            res.append(e); hit = len(res) - 1
+        else:
+            res[hit] = merge_pair(res[hit], e)
+        for k in keys:
+            idx[k] = hit
+    return res
 
 
 # ------------------------------------------------------------------ veritabanı

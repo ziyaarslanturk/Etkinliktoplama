@@ -3,14 +3,22 @@
 #  sayfalardaki schema.org/Event işaretlemesini (JSON-LD, microdata), ICS takvimlerini ve
 #  site haritalarını okuyarak etkinlik toplar. robots.txt'e uyar, siteye en çok 1,5 sn'de bir istek atar.
 #
-#  Bir kaynak eklemek için:  - name / type / domain(url) / country / tz  yeterli.
-#  Önce deneyin:  python -m rindbot.check https://site.com/bir-etkinlik-sayfasi
+#  EN KOLAY EKLEME: yalnızca sitenin ana sayfa adresini yazın (https:// yazmasanız da olur):
+#        - biletinial.com
+#        - https://www.ornek-festival.com
+#    Bot siteyi kendisi keşfeder: robots.txt/sitemap.xml'deki etkinlik sayfalarını bulur; site haritası yoksa ana sayfadaki
+#    etkinlik bağlantılarını izler. Ülke etkinliğin adresinden, o yoksa alan adı uzantısından (.tr, .de ...) bulunur.
+#    Daha doğru sonuç için isteğe bağlı: country (ISO-2), tz (saat dilimi), interest (kategori ipucu), max_pages.
+#  Tam yazım:  - {name: ad, domain: "https://site.com", country: TR, tz: Europe/Istanbul}
+#  Önce deneyin:  python -m rindbot.check --domain site.com --country TR
+#                 python -m rindbot.check https://site.com/bir-etkinlik-sayfasi
 #                 python -m rindbot.check --source kaynak-adi
 #
 #  type:
 #    sitemap : domain verilir; bot robots.txt/sitemap.xml'den etkinlik sayfalarını kendisi bulur (en kolay)
 #    list    : urls (liste sayfaları, {page} sayfalama), link_regex (etkinlik sayfası bağlantıları)
 #    pages   : urls (tek tek etkinlik/festival sayfaları)
+#    table   : url_template (HTML tablosu; sütunlar başlıktan tanınır: Fuar Adı / Başlangıç / Bitiş / Şehir ...)
 #    ical    : urls (.ics takvim adresleri)
 #    rss     : urls (RSS/Atom; içindeki bağlantılar etkinlik sayfası olarak okunur)
 #  Ortak alanlar: country (ISO-2; etkinlikte ülke yoksa bu kullanılır), tz, dayfirst (gün-ay-yıl),
@@ -24,6 +32,70 @@ defaults:
   type: sitemap
 
 sources:
+# ============================================================================
+#  KAMP / KARAVAN / DAĞCILIK / TREKKİNG / DOĞA SPORLARI  (öncelikli kaynaklar)
+#  Bu sitelerin çoğunda etkinlik işaretlemesi yok, tarih düz yazıda ("Tarih: 18-19-20 Eylül").
+#  text_dates: true  -> bot tarihi yazıdan çıkarır ("Tarih:" satırı, başlık, gövde), "Yer:" satırından mekânı alır, og:image afişi alır.
+#  interest        -> sitenin ana konusu; başlıktan kategori anlaşılmazsa bu verilir (yalnızca tarih başlık/"Tarih:" satırındaysa).
+#  Adresler benim bilgime dayanan ADAYLARDIR; çalışmayanı STATUS.md gösterir.  Dene: python -m rindbot.check --domain SITE --country XX
+# ============================================================================
+# ---- Türkiye
+  - {name: ukkf, type: list, urls: ["https://www.ukkf.org/etkinlikler/"], link_regex: 'ukkf\.org/[^/?#]+/?$', country: TR, tz: Europe/Istanbul, text_dates: true, interest: camping, sub_type: camp_event, max_pages: 60}
+  - {name: tdf-gov,      domain: "https://tdf.gov.tr",        country: TR, tz: Europe/Istanbul, text_dates: true, interest: outdoor_sports, sub_type: climbing, max_pages: 80}
+  - {name: tdf-org,      domain: "https://www.tdf.org.tr",    country: TR, tz: Europe/Istanbul, text_dates: true, interest: outdoor_sports, sub_type: climbing, max_pages: 80}
+  - {name: tosfed-offroad, domain: "https://www.tosfed.org.tr", country: TR, tz: Europe/Istanbul, text_dates: true, interest: outdoor_sports, sub_type: offroad, include: "off|arazi|safari|rally|ralli", max_pages: 60}
+  - {name: doga-dernegi, domain: "https://www.dogadernegi.org", country: TR, tz: Europe/Istanbul, text_dates: true, interest: outdoor_sports, sub_type: outdoor, max_pages: 60}
+  - name: tr-trail-kosulari
+    type: pages
+    country: TR
+    tz: Europe/Istanbul
+    text_dates: true
+    interest: outdoor_sports
+    sub_type: running
+    urls: ["https://cappadociaultratrail.com", "https://runatolia.com"]
+# ---- Kamp / karavan federasyon, kulüp ve fuarları
+  - {name: ficc-rallies,   domain: "https://www.ficc.org",             text_dates: true, interest: camping, sub_type: camp_event, max_pages: 80}
+  - {name: camping-club-de, domain: "https://www.camping-club.de",    country: DE, tz: Europe/Berlin, text_dates: true, interest: camping, sub_type: camp_event, max_pages: 80}
+  - {name: ffcc-fr,        domain: "https://www.ffcc.fr",              country: FR, tz: Europe/Paris, text_dates: true, interest: camping, sub_type: camp_event, max_pages: 80}
+  - name: karavan-kamp-fuarlari
+    type: pages
+    text_dates: true
+    interest: caravan
+    sub_type: caravan_event
+    urls: ["https://www.salonedelcamper.it", "https://www.abenteuer-allrad.de", "https://www.caravan-salon.de", "https://www.cmt-stuttgart.de"]
+# ---- Dağcılık / trekking federasyon ve kulüpleri
+  - {name: alpenverein-at, domain: "https://www.alpenverein.at",  country: AT, tz: Europe/Vienna, text_dates: true, interest: outdoor_sports, sub_type: trekking, max_pages: 100}
+  - {name: sac-cas,        domain: "https://www.sac-cas.ch",      country: CH, tz: Europe/Zurich, text_dates: true, interest: outdoor_sports, sub_type: trekking, max_pages: 100}
+  - {name: cai-it,         domain: "https://www.cai.it",          country: IT, tz: Europe/Rome, text_dates: true, interest: outdoor_sports, sub_type: trekking, max_pages: 100}
+  - {name: ffme-fr,        domain: "https://www.ffme.fr",         country: FR, tz: Europe/Paris, text_dates: true, interest: outdoor_sports, sub_type: climbing, max_pages: 100}
+  - {name: ffrandonnee-fr, domain: "https://www.ffrandonnee.fr",  country: FR, tz: Europe/Paris, text_dates: true, interest: outdoor_sports, sub_type: trekking, max_pages: 100}
+  - {name: fedme-es,       domain: "https://fedme.es",            country: ES, tz: Europe/Madrid, text_dates: true, interest: outdoor_sports, sub_type: climbing, max_pages: 100}
+  - {name: feec-es,        domain: "https://www.feec.cat",        country: ES, tz: Europe/Madrid, text_dates: true, interest: outdoor_sports, sub_type: trekking, max_pages: 100}
+  - {name: dnt-no,         domain: "https://www.dnt.no",          country: NO, tz: Europe/Oslo, text_dates: true, interest: outdoor_sports, sub_type: trekking, max_pages: 100}
+  - {name: svenska-turistforeningen, domain: "https://www.svenskaturistforeningen.se", country: SE, tz: Europe/Stockholm, text_dates: true, interest: outdoor_sports, sub_type: trekking, max_pages: 100}
+  - {name: pzs-si,         domain: "https://www.pzs.si",          country: SI, tz: Europe/Ljubljana, text_dates: true, interest: outdoor_sports, sub_type: trekking, max_pages: 80}
+  - {name: hps-hr,         domain: "https://www.hps.hr",          country: HR, tz: Europe/Zagreb, text_dates: true, interest: outdoor_sports, sub_type: trekking, max_pages: 80}
+  - {name: pttk-pl,        domain: "https://www.pttk.pl",         country: PL, tz: Europe/Warsaw, text_dates: true, interest: outdoor_sports, sub_type: trekking, max_pages: 100}
+  - {name: kct-cz,         domain: "https://www.kct.cz",          country: CZ, tz: Europe/Prague, text_dates: true, interest: outdoor_sports, sub_type: trekking, max_pages: 100}
+  - {name: bmc-uk,         domain: "https://www.thebmc.co.uk",    country: GB, tz: Europe/London, text_dates: true, interest: outdoor_sports, sub_type: climbing, max_pages: 100}
+  - {name: ramblers-uk,    domain: "https://www.ramblers.org.uk", country: GB, tz: Europe/London, text_dates: true, interest: outdoor_sports, sub_type: trekking, max_pages: 150}
+  - {name: uiaa,           domain: "https://www.theuiaa.org",     text_dates: true, interest: outdoor_sports, sub_type: climbing, max_pages: 80}
+  - {name: alpine-club-us, domain: "https://americanalpineclub.org", country: US, text_dates: true, interest: outdoor_sports, sub_type: climbing, max_pages: 80}
+  - {name: mountaineers-us, domain: "https://www.mountaineers.org", country: US, text_dates: true, interest: outdoor_sports, sub_type: climbing, max_pages: 120}
+  - {name: amc-us,         domain: "https://www.outdoors.org",    country: US, text_dates: true, interest: outdoor_sports, sub_type: trekking, max_pages: 120}
+  - {name: sierra-club,    domain: "https://www.sierraclub.org",  country: US, text_dates: true, interest: outdoor_sports, sub_type: outdoor, max_pages: 120}
+  - {name: american-hiking, domain: "https://americanhiking.org", country: US, text_dates: true, interest: outdoor_sports, sub_type: trekking, max_pages: 80}
+  - {name: alpine-club-canada, domain: "https://www.alpineclubofcanada.ca", country: CA, text_dates: true, interest: outdoor_sports, sub_type: climbing, max_pages: 80}
+  - {name: nz-alpine-club, domain: "https://www.alpineclub.org.nz", country: NZ, tz: Pacific/Auckland, text_dates: true, interest: outdoor_sports, sub_type: climbing, max_pages: 60}
+# ---- Dağ filmi / outdoor festivalleri, patika koşusu
+  - {name: kendal-mountain, domain: "https://www.kendalmountainfestival.com", country: GB, tz: Europe/London, text_dates: true, interest: outdoor_sports, sub_type: outdoor, max_pages: 40}
+  - {name: mountainfilm,   domain: "https://mountainfilm.org",    country: US, text_dates: true, interest: outdoor_sports, sub_type: outdoor, max_pages: 40}
+  - {name: trento-film,    domain: "https://trentofestival.it",   country: IT, tz: Europe/Rome, text_dates: true, interest: outdoor_sports, sub_type: outdoor, max_pages: 40}
+  - {name: itra,           domain: "https://itra.run",            text_dates: true, interest: outdoor_sports, sub_type: running, max_pages: 120}
+  - {name: forestry-england, domain: "https://www.forestryengland.uk", country: GB, tz: Europe/London, text_dates: true, interest: outdoor_sports, sub_type: outdoor, max_pages: 80}
+# ============================================================================
+#  GENEL / KONSER / BİLET SİTELERİ (aşağıdakiler)
+# ============================================================================
 # ------------------------------------------------------------------ TÜRKİYE (bilet / etkinlik siteleri)
   - {name: biletinial,   domain: "https://biletinial.com",       country: TR, tz: Europe/Istanbul}
   - {name: bubilet,      domain: "https://www.bubilet.com.tr",   country: TR, tz: Europe/Istanbul}
@@ -35,6 +107,13 @@ sources:
   - {name: kultur-istanbul, domain: "https://kultur.istanbul",   country: TR, tz: Europe/Istanbul}
   - {name: iksv,         domain: "https://www.iksv.org",         country: TR, tz: Europe/Istanbul}
   - {name: goturkiye,    domain: "https://www.goturkiye.com",    country: TR, tz: Europe/Istanbul, max_pages: 150}
+# TOBB Fuar Takvimi (resmî fuar listesi; karavan/kamp/outdoor fuarlarını başlıktan ayıklar). type: table = HTML tablosu
+  - name: tobb-fuar-takvimi
+    type: table
+    url_template: "https://fuarlar.tobb.org.tr/FuarTakvimi/{year}"
+    years_ahead: 1
+    country: TR
+    tz: Europe/Istanbul
 # Türkiye açık hava / festival (tek sayfa)
   - name: tr-festivaller
     type: pages

@@ -56,8 +56,16 @@ jobs:
           path: .rind-state
           key: rind-state-${{ github.run_id }}
 
-      - name: Pages yapısını tetikle (gerekirse)
+      - name: Pages kontrolü / derlemeyi tetikle
+        if: always()
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null \
+              || echo "::notice::Pages derlemesi elle tetiklenemedi (sorun değil: push zaten derlemeyi başlatır)"
+          else
+            echo "::warning title=GitHub Pages kapalı::Uygulama etkinlikleri github.io adresinden okur. Settings > Pages > Source: Deploy from a branch > main /(root) seçip açın."
+          fi
+          exit 0
