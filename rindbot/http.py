@@ -144,7 +144,24 @@ class Fetcher:
                     time.sleep(2 * 2 ** attempt)
         return None
 
-    def get(self, url, headers=None, delay=None):
+    def get_browserless(self, url, delay=None):
+        """Browserless /content API kullanarak JS destekli veya korumalı sayfayı indirir."""
+        if self._expired() or not config.BROWSERLESS_TOKEN:
+            return None
+        sp = urlsplit(url)
+        self._wait(sp.netloc, self.delay if delay is None else delay)
+        try:
+            self.stats["requests"] += 1
+            endpoint = f"{config.BROWSERLESS_ENDPOINT}?token={config.BROWSERLESS_TOKEN}"
+            payload = {"url": url}
+            r = self._sess().post(endpoint, json=payload, timeout=config.REQ_TIMEOUT)
+            if r.status_code == 200 and r.text:
+                return Resp(200, r.text, dict(r.headers), url)
+        except Exception:
+            self.stats["errors"] += 1
+        return None
+
+    def get(self, url, headers=None, delay=None, use_browserless=False):
         """Robots izin veriyorsa indirir. Yasaksa/ulaşılamıyorsa None."""
         if self._expired():
             return None
@@ -156,4 +173,13 @@ class Fetcher:
             if state != "ok" or (rp is not None and not rp.can_fetch(self.ua, url)):
                 self.stats["blocked_robots"] += 1
                 return None
-        return self._raw_get(url, sp.netloc, headers, delay=max(delay or 0.0, rdelay))
+        if use_browserless:
+            res = self.get_browserless(url, delay=max(delay or 0.0, rdelay))
+            if res:
+                return res
+        res = self._raw_get(url, sp.netloc, headers, delay=max(delay or 0.0, rdelay))
+        if res is None or res.status in (403, 429, 503) or (res.status == 200 and not res.text):
+            b_res = self.get_browserless(url, delay=max(delay or 0.0, rdelay))
+            if b_res:
+                return b_res
+        return res
