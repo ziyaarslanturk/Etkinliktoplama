@@ -2,7 +2,7 @@ name: rind-events
 
 on:
   schedule:
-    - cron: "23 */6 * * *"          # 6 saatte bir
+    - cron: "0 3 * * *"  # Günde 1 defa (gece 03:00 UTC)          # 6 saatte bir
   workflow_dispatch:
     inputs:
       only:
@@ -47,6 +47,7 @@ jobs:
           ONLY: ${{ inputs.only || '' }}
           DRY: ${{ inputs.dry || '0' }}
           RUN_BUDGET_MIN: "300"
+          BROWSERLESS_TOKEN: ${{ secrets.BROWSERLESS_TOKEN || '2Vp2e4Mrah2STxP32bafd52556149d23aef8d4f646df4659d' }}
         run: python -m rindbot.run
 
       - name: Durumu sakla
