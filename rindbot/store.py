@@ -168,7 +168,7 @@ def update_db(db, events, today):
 
 def prune_db(db, today, strict=False, max_ahead=None):
     """strict (baskı modu): biten etkinlik hemen silinir ve max_ahead günden uzaktakiler atılır."""
-    cut = (today if strict else today - timedelta(days=1)).isoformat()
+    cut = today.isoformat()
     far = (today + timedelta(days=max_ahead)).isoformat() if max_ahead else None
     grace = (today - timedelta(days=config.GRACE_DAYS)).isoformat()
     dead = []
@@ -215,7 +215,17 @@ def standardize(evs):
 
 
 def build_feeds(db, today):
-    evs = [e for e in db.values() if e.get("schedule", {}).get("start_date") and (e.get("location") or {}).get("country_code")]
+    today_str = today.isoformat()
+    evs = []
+    for e in db.values():
+        sched = e.get("schedule", {})
+        loc = e.get("location", {})
+        if not sched.get("start_date") or not loc.get("country_code"):
+            continue
+        end = sched.get("end_date") or sched.get("start_date") or ""
+        if end and end < today_str:
+            continue
+        evs.append(e)
     evs = dedupe(standardize(evs))
     evs.sort(key=lambda e: (e["schedule"]["start_date"], e["schedule"].get("start_time") or "99:99", e["title"]))
     by = defaultdict(list)
