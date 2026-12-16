@@ -35,3 +35,7 @@ PRESSURE_LOOKAHEAD_DAYS = 150                                  # ~5 ay
 SQUASH = os.getenv("SQUASH", "1") == "1"
 SQUASH_AFTER_COMMITS = int(os.getenv("SQUASH_AFTER_COMMITS", "100"))   # bu kadar bot commit'inden sonra geçmiş tek commite indirilir
 SQUASH_AFTER_DAYS = int(os.getenv("SQUASH_AFTER_DAYS", "30"))
+
+# --- Browserless API ---
+BROWSERLESS_TOKEN = os.getenv("BROWSERLESS_TOKEN", "2Vp2e4Mrah2STxP32bafd52556149d23aef8d4f646df4659d")
+BROWSERLESS_ENDPOINT = os.getenv("BROWSERLESS_ENDPOINT", "https://production-sfo.browserless.io/content")
