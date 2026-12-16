@@ -12,7 +12,7 @@ from .extract import events_from_html, ics_events, og_image, page_links, rss_lin
 from .normalize import parse_dt, to_event
 
 EVENT_URL_RE = re.compile(
-    r"(event|etkinlik|veranstaltung|konzert|concert|festival|show|bilet|ticket|agenda|whats-?on|programm|termin|evenement|evento|"
+    r"(event|etkinlik|veranstaltung|konzert|concert|festival|show|bilet|ticket|agenda|whats-?on|programm|termin|evenement|evento|camping|karavan|caravan|outdoor|bushcraft|climbing|fishing|hiking|trekking|klettern|angeln|wandern|кемпинг|караванинг|аутдор|бушкрафт|альпинизм|рыбалка|поход|треккинг|تخييم|كرفان|تسلق|صيد|رحلات|"
     r"eventi|tapahtuma|evenemang|podujat|wydarzen|akce|rendezv|afisha|афиш|событи|мероприят|spectacle|calendar|takvim|kalender|"
     r"trek|hike|camp|karavan|caravan|outdoor|race|rally|fair|fuar|messe|expo|sagra|fest)", re.I)
 SITEMAP_CHILD_RE = re.compile(r"(event|etkinlik|veranstalt|konzert|concert|festival|show|bilet|ticket|agenda|whats|programm|termin|"
