@@ -197,3 +197,13 @@ sources:
   - {name: eventim,      domain: "https://www.eventim.de",       enabled: false, country: DE}
   - {name: allevents,    domain: "https://allevents.in",         enabled: false}
   - {name: tentimes,     domain: "https://10times.com",          enabled: false}
+
+# ---- International & Multilingual (Camping, Caravan, Outdoor, Bushcraft, Climbing, Fishing, Concerts)
+  - {name: campercontact-global, domain: "https://www.campercontact.com", country: NL, tz: Europe/Amsterdam, text_dates: true, interest: camping, sub_type: caravan, max_pages: 80}
+  - {name: pitchup-global, domain: "https://www.pitchup.com", country: GB, tz: Europe/London, text_dates: true, interest: camping, sub_type: camp_event, max_pages: 80}
+  - {name: outdooractive-de, domain: "https://www.outdooractive.com", country: DE, tz: Europe/Berlin, text_dates: true, interest: outdoor_sports, sub_type: outdoor, max_pages: 100}
+  - {name: bergsteigen-com, domain: "https://www.bergsteigen.com", country: AT, tz: Europe/Vienna, text_dates: true, interest: outdoor_sports, sub_type: climbing, max_pages: 80}
+  - {name: eventbrite-camping, domain: "https://www.eventbrite.com/d/online/camping/", country: US, tz: America/New_York, text_dates: true, interest: camping, sub_type: camp_event, max_pages: 80}
+  - {name: fishing-events-us, domain: "https://www.bassmaster.com", country: US, tz: America/New_York, text_dates: true, interest: outdoor_sports, sub_type: fishing, max_pages: 80}
+  - {name: ru-kudago-events, domain: "https://kudago.com", country: RU, tz: Europe/Moscow, text_dates: true, interest: festival, sub_type: concert, max_pages: 100}
+  - {name: ae-platinumlist, domain: "https://platinumlist.net", country: AE, tz: Asia/Dubai, text_dates: true, interest: festival, sub_type: concert, max_pages: 100}
