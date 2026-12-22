@@ -1,147 +1,154 @@
 # Rind bot durumu
 
-- Son çalışma: 2026-12-21 11:16 UTC (57 dk)
-- Yayınlanan etkinlik: 2208 (19 ülke); events.json: 1195
+- Son çalışma: 2026-12-22 11:09 UTC (71 dk)
+- Yayınlanan etkinlik: 2245 (23 ülke); events.json: 1268
 
 ## Dikkat
-- **alpenverein**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **alpine-club-canada**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **alpine-club-us**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **american-hiking**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **australia**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **austria-info**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **banff-centre**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **bergsteigen-com**: 4 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **biletinial**: 20 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **biletino**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **bmc-uk**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **bubilet**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **buyuk-festivaller**: 3 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **camping-caravanning-club-uk**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **camping-club-de**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **caravan-club-uk**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **cmt-stuttgart**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **croatia-hr**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **discoverireland**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **etkinlikio**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **eventbrite-camping**: 6 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **fedme-es**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **ffme-fr**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **ficc-rallies**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **fishing-events-us**: 6 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **georgia-travel**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **germany-travel**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **goturkiye**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **hps-hr**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **iksv**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **itra**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **japan-travel**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **kct-cz**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **kendal-mountain**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **kultur-istanbul**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **mobilet**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **newzealand**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **nz-alpine-club**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **outdooractive-de**: 6 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **passo**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **pitchup-global**: 6 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **poland-travel**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **pzs-si**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **ramblers-uk**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **sac-cas**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **sierra-club**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **slovenia-info**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **tdf-gov**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **tdf-org**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **tosfed-offroad**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **tr-festivaller**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **tr-trail-kosulari**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **utmb**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **visitdenmark**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **visitfinland**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **visitgreece**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **visitjordan**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **visitmalta**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **visitnorway**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **visitportugal**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **visitscotland**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **visitsweden**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
-- **visitwales**: 30 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **alpenverein**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **alpine-club-canada**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **alpine-club-us**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **american-hiking**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **australia**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **austria-info**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **banff-centre**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **biletinial**: 21 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **biletino**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **bmc-uk**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **bubilet**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **buyuk-festivaller**: 4 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **camping-caravanning-club-uk**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **camping-club-de**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **caravan-club-uk**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **cmt-stuttgart**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **croatia-hr**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **discoverireland**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **doga-dernegi**: 3 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **etkinlikio**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **eventbrite-camping**: 7 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **fedme-es**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **ffcc-fr**: 3 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **ffme-fr**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **ficc-rallies**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **fishing-events-us**: 7 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **georgia-travel**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **germany-travel**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **goturkiye**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **hps-hr**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **iksv**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **itra**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **japan-travel**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **karavan-kamp-fuarlari**: 3 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **kct-cz**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **kendal-mountain**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **kultur-istanbul**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **mobilet**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **newzealand**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **nz-alpine-club**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **outdooractive-de**: 7 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **passo**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **pitchup-global**: 7 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **poland-travel**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **pttk-pl**: 3 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **pzs-si**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **ramblers-uk**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **sac-cas**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **sierra-club**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **slovenia-info**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **tdf-gov**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **tdf-org**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **tobb-fuar-takvimi**: 3 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **tosfed-offroad**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **tr-festivaller**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **tr-trail-kosulari**: 22 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **trento-film**: 3 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **uiaa**: 3 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **ukkf**: 3 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **utmb**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **visitdenmark**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **visitfinland**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **visitgreece**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **visitjordan**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **visitmalta**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **visitnorway**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **visitportugal**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **visitscotland**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **visitsweden**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
+- **visitwales**: 31 turdur hiç etkinlik üretmedi (adres/yapı değişmiş olabilir veya robots engelliyor)
 
 ## Kaynaklar
 | Kaynak | Sayfa | Ham | Etkinlik | Hata | Robots | Not |
 |---|---|---|---|---|---|---|
-| ae-platinumlist | 100 | 0 | 0 | 0 | 0 |  |
-| alpenverein | 50 | 0 | 0 | 0 | 0 |  |
-| alpenverein-at | 7 | 7 | 2 | 1 | 0 |  |
-| alpine-club-canada | 0 | 0 | 0 | 0 | 0 |  |
+| ae-platinumlist | 100 | 126 | 113 | 0 | 0 |  |
+| alpenverein | 0 | 0 | 0 | 0 | 0 |  |
+| alpenverein-at | 0 | 0 | 0 | 0 | 0 |  |
+| alpine-club-canada | 1 | 0 | 0 | 0 | 0 |  |
 | alpine-club-us | 9 | 9 | 0 | 0 | 0 |  |
 | amc-us | 0 | 0 | 0 | 0 | 0 |  |
 | american-hiking | 44 | 44 | 0 | 0 | 0 |  |
-| australia | 300 | 0 | 0 | 0 | 0 |  |
-| austria-info | 200 | 0 | 0 | 0 | 0 |  |
+| australia | 101 | 0 | 0 | 0 | 0 |  |
+| austria-info | 0 | 0 | 0 | 0 | 0 |  |
 | banff-centre | 80 | 0 | 0 | 0 | 0 |  |
-| bergsteigen-com | 0 | 0 | 0 | 0 | 0 |  |
-| biletinial | 182 | 0 | 0 | 2 | 0 |  |
-| biletino | 299 | 288 | 0 | 1 | 0 |  |
-| biletix | 292 | 211 | 62 | 8 | 0 |  |
+| bergsteigen-com | 41 | 41 | 5 | 0 | 0 |  |
+| biletinial | 3 | 7 | 0 | 2 | 0 |  |
+| biletino | 300 | 300 | 0 | 0 | 0 |  |
+| biletix | 300 | 300 | 76 | 0 | 0 |  |
 | bmc-uk | 1 | 0 | 0 | 0 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
 | bubilet | 0 | 0 | 0 | 1 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
-| buyuk-festivaller | 17 | 2 | 0 | 1 | 1 |  |
+| buyuk-festivaller | 2 | 2 | 0 | 0 | 1 |  |
 | cai-it | 0 | 0 | 0 | 0 | 0 |  |
-| campercontact-global | 80 | 55 | 7 | 0 | 0 |  |
+| campercontact-global | 80 | 62 | 8 | 0 | 0 |  |
 | camping-caravanning-club-uk | 1 | 0 | 0 | 0 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
 | camping-club-de | 1 | 0 | 0 | 0 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
-| caravan-club-uk | 20 | 0 | 0 | 0 | 0 |  |
-| caravan-salon | 60 | 59 | 59 | 0 | 0 |  |
-| cmt-stuttgart | 117 | 2 | 0 | 0 | 3 |  |
+| caravan-club-uk | 0 | 0 | 0 | 0 | 0 |  |
+| caravan-salon | 60 | 60 | 60 | 0 | 0 |  |
+| cmt-stuttgart | 10 | 2 | 0 | 0 | 3 |  |
 | croatia-hr | 300 | 0 | 0 | 0 | 0 |  |
-| discoverireland | 39 | 0 | 0 | 0 | 0 |  |
-| dnt-no | 100 | 65 | 12 | 0 | 0 |  |
+| discoverireland | 0 | 0 | 0 | 0 | 0 |  |
+| dnt-no | 100 | 84 | 8 | 0 | 0 |  |
 | doga-dernegi | 0 | 0 | 0 | 0 | 0 |  |
 | etkinlikio | 0 | 0 | 0 | 1 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
 | eventbrite-camping | 0 | 0 | 0 | 1 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
 | fedme-es | 0 | 0 | 0 | 0 | 1 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
-| feec-es | 41 | 36 | 5 | 3 | 0 |  |
+| feec-es | 4 | 4 | 1 | 0 | 0 |  |
 | ffcc-fr | 0 | 0 | 0 | 0 | 0 |  |
 | ffme-fr | 1 | 0 | 0 | 0 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
-| ffrandonnee-fr | 19 | 17 | 17 | 0 | 0 |  |
+| ffrandonnee-fr | 40 | 39 | 39 | 0 | 0 |  |
 | ficc-rallies | 1 | 0 | 0 | 0 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
 | fishing-events-us | 0 | 0 | 0 | 0 | 0 |  |
-| forestry-england | 79 | 41 | 22 | 1 | 0 |  |
-| france-fr | 299 | 55 | 5 | 1 | 0 |  |
-| georgia-travel | 49 | 0 | 0 | 0 | 0 |  |
+| forestry-england | 80 | 46 | 13 | 0 | 0 |  |
+| france-fr | 148 | 50 | 1 | 0 | 0 |  |
+| georgia-travel | 0 | 0 | 0 | 0 | 0 |  |
 | germany-travel | 300 | 0 | 0 | 0 | 0 |  |
 | goturkiye | 0 | 0 | 0 | 1 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
 | hps-hr | 0 | 0 | 0 | 1 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
 | iksv | 1 | 0 | 0 | 0 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
-| italia-it | 300 | 3 | 1 | 0 | 0 |  |
+| italia-it | 300 | 24 | 5 | 0 | 0 |  |
 | itra | 1 | 0 | 0 | 0 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
-| japan-travel | 39 | 0 | 0 | 0 | 0 |  |
+| japan-travel | 1 | 0 | 0 | 0 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
 | karavan-kamp-fuarlari | 0 | 0 | 0 | 0 | 1 |  |
 | kct-cz | 100 | 0 | 0 | 0 | 0 |  |
 | kendal-mountain | 0 | 0 | 0 | 0 | 0 |  |
-| kultur-istanbul | 16 | 2 | 0 | 0 | 0 |  |
-| mobilet | 101 | 0 | 0 | 0 | 0 |  |
-| mountaineers-us | 120 | 120 | 52 | 0 | 0 |  |
-| mountainfilm | 40 | 274 | 6 | 0 | 0 |  |
-| myswitzerland | 159 | 65 | 16 | 141 | 0 |  |
-| national-trust-uk | 389 | 232 | 44 | 11 | 0 |  |
+| kultur-istanbul | 7 | 6 | 0 | 0 | 0 |  |
+| mobilet | 92 | 0 | 0 | 0 | 0 |  |
+| mountaineers-us | 120 | 117 | 61 | 0 | 0 |  |
+| mountainfilm | 40 | 305 | 1 | 0 | 0 |  |
+| myswitzerland | 170 | 153 | 45 | 130 | 0 |  |
+| national-trust-uk | 400 | 456 | 19 | 0 | 0 |  |
 | newzealand | 0 | 0 | 0 | 1 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
-| nz-alpine-club | 1 | 0 | 0 | 0 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
-| outdooractive-de | 100 | 3 | 0 | 0 | 0 |  |
+| nz-alpine-club | 0 | 0 | 0 | 1 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
+| outdooractive-de | 100 | 0 | 0 | 0 | 0 |  |
 | passo | 300 | 0 | 0 | 0 | 0 |  |
 | pitchup-global | 0 | 0 | 0 | 80 | 0 |  |
-| poland-travel | 5 | 0 | 0 | 0 | 0 |  |
-| pttk-pl | 0 | 0 | 0 | 0 | 0 |  |
-| pzs-si | 80 | 10 | 0 | 0 | 0 |  |
+| poland-travel | 0 | 0 | 0 | 0 | 0 |  |
+| pttk-pl | 1 | 0 | 0 | 0 | 0 |  |
+| pzs-si | 80 | 26 | 0 | 0 | 0 |  |
 | ramblers-uk | 1 | 0 | 0 | 0 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
-| ru-kudago-events | 100 | 98 | 51 | 0 | 0 |  |
+| ru-kudago-events | 100 | 100 | 61 | 0 | 0 |  |
 | sac-cas | 0 | 0 | 0 | 0 | 0 |  |
 | sierra-club | 1 | 0 | 0 | 0 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
 | slovenia-info | 0 | 0 | 0 | 1 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
-| spain-info | 300 | 46 | 7 | 0 | 0 |  |
-| svenska-turistforeningen | 100 | 55 | 3 | 0 | 0 |  |
+| spain-info | 300 | 294 | 55 | 0 | 0 |  |
+| svenska-turistforeningen | 100 | 69 | 20 | 0 | 0 |  |
 | tdf-gov | 0 | 0 | 0 | 0 | 1 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
 | tdf-org | 0 | 0 | 0 | 0 | 1 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
 | tobb-fuar-takvimi | 1 | 100 | 0 | 0 | 0 |  |
@@ -151,18 +158,18 @@
 | trento-film | 40 | 40 | 0 | 0 | 0 |  |
 | uiaa | 80 | 80 | 0 | 0 | 0 |  |
 | ukkf | 1 | 0 | 0 | 0 | 0 |  |
-| utmb | 150 | 539 | 0 | 0 | 0 |  |
-| visitabudhabi | 290 | 22 | 4 | 9 | 0 |  |
-| visitcyprus | 294 | 263 | 2 | 6 | 0 |  |
-| visitdenmark | 300 | 0 | 0 | 0 | 0 |  |
-| visitdubai | 96 | 7 | 1 | 0 | 0 |  |
-| visitestonia | 300 | 6 | 2 | 0 | 0 |  |
-| visitfinland | 78 | 0 | 0 | 0 | 0 |  |
-| visitgreece | 18 | 0 | 0 | 0 | 0 |  |
+| utmb | 150 | 503 | 0 | 0 | 0 |  |
+| visitabudhabi | 0 | 0 | 0 | 0 | 0 |  |
+| visitcyprus | 300 | 300 | 0 | 0 | 0 |  |
+| visitdenmark | 248 | 0 | 0 | 0 | 0 |  |
+| visitdubai | 10 | 10 | 2 | 0 | 0 |  |
+| visitestonia | 61 | 6 | 4 | 0 | 0 |  |
+| visitfinland | 300 | 0 | 0 | 0 | 0 |  |
+| visitgreece | 3 | 0 | 0 | 0 | 0 |  |
 | visitjordan | 1 | 0 | 0 | 0 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
-| visitmalta | 8 | 0 | 0 | 0 | 0 |  |
+| visitmalta | 0 | 0 | 0 | 0 | 0 |  |
 | visitnorway | 0 | 0 | 0 | 1 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
 | visitportugal | 1 | 0 | 0 | 0 | 0 | site haritasında etkinlik sayfası yok: ana sayfadaki bağlantılar tarandı |
-| visitscotland | 224 | 0 | 0 | 0 | 0 |  |
-| visitsweden | 300 | 0 | 0 | 0 | 0 |  |
-| visitwales | 92 | 0 | 0 | 0 | 0 |  |
+| visitscotland | 0 | 0 | 0 | 0 | 0 |  |
+| visitsweden | 14 | 0 | 0 | 0 | 0 |  |
+| visitwales | 0 | 0 | 0 | 0 | 0 |  |
